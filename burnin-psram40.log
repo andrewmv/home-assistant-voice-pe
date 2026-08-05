@@ -1,0 +1,78 @@
+[16:12:11.985] === burn-in capture started (stock 26.6.0) ===
+[16:12:11.986]33]: State from initial (no valid stored index): Slightly sensitive[0m
+[16:12:11.986][0;35m[C][voice_kit:017]: Setting up Voice Kit...[0m
+[16:12:11.987][0;32m[I][voice_kit:321]: DFU version: 1.3.1[0m
+[16:12:12.988][0;36m[D][t
+[16:12:14.682][0;36m[D][wifi:1463]: Found networks:[0m
+[16:12:14.684][0;32m[I][wifi:1434]: - 'BleatBand' [8m(38:94:ED:6C:1B:E7) [28m[0;32m▂▄▆█[0m Ch: 2 -38dB P:0[0m
+[16:12:14.686][0;32m[I][wifi:1434]: - 'BleatBand' [8m(6C:CD:D6:08:CC:90) [28m[0;33m▂▄▆[0;37m█[0m Ch: 2 -55dB P:0[0m
+[16:12:14.688][0;32m[I][wifi:1434]: - 'BleatBand' [8m(10:0C:6B:DC:51:BC) [28m[0;33m▂▄▆[0;37m█[0m Ch: 2 -60dB P:0[0m
+[16:12:14.689][0;36m[D][wifi:1857]: Retry phase: INITIAL_CONNECT → SCAN_CONNECTING[0m
+[16:12:14.690][0;32m[I][wifi:1097]: Connecting to [8m'BleatBand'[28m [8m(38:94:ED:6C:1B:E7)[28m (priority 0, attempt 1/2 in phase SCAN_CONNECTING)...[0m
+[16:12:16.292][0;32m[I][wifi:1575]: Connected[0m
+[16:12:16.293][0;35m[C][wifi:1237]:   IP Address: 192.168.10.165[0m
+[16:12:16.294][0;35m[C][wifi:1248]:   SSID: [8m'BleatBand'[28m
+[16:12:16.294]  BSSID: [8m38:94:ED:6C:1B:E7[28m
+[16:12:16.295]  Hostname: 'home-assistant-voice-09ac22'
+[16:12:16.295]  Signal strength: -38 dB [0;32m▂▄▆█[0m
+[16:12:16.295]  Channel: 2
+[16:12:16.295]  Subnet: 255.255.224.0
+[16:12:16.295]  Gateway: 192.168.0.1
+[16:12:16.296]  DNS1: 192.168.0.1
+[16:12:16.296]  DNS2: 0.0.0.0[0m
+[16:12:16.313][0;36m[D][esp-idf:000]: I (13314) sendspin.ws_server: Starting server on port: 8928 (max connections: 2)[0m
+[16:12:16.315][0;33m[W][component:405]: wifi cleared Warning flag[0m
+[16:12:21.329][0;36m[D][esp32_ble:512]: Disabling[0m
+[16:12:21.575][0;36m[D][api:228]: Accept 192.168.1.106[0m
+[16:12:21.575][0;33m[W][component:405]: api cleared Warning flag[0m
+[16:12:21.650][0;36m[D][api.connection:2461]: Home Assistant 2026.7.4 (192.168.1.106): connected[0m
+[16:12:23.738][0;36m[D][micro_wake_word:372]: Starting wake word detection[0m
+[16:12:23.750][0;36m[D][micro_wake_word:390]: State changed from STOPPED to STARTING[0m
+[16:12:23.764][0;36m[D][micro_wake_word:277]: Inference task has started, attempting to allocate memory for buffers[0m
+[16:12:23.765][0;36m[D][micro_wake_word:282]: Inference task is running[0m
+[16:12:23.766][0;36m[D][micro_wake_word:390]: State changed from STARTING to DETECTING_WAKE_WORD[0m
+[16:12:23.767][0;36m[D][ring_buffer:035][1;31m[mww][0;36m: Created ring buffer with size 3840[0m
+[16:12:23.812][0;36m[D][micro_wake_word:051][1;31m[mww][0;36m: Probed tensor arena size: 34544 bytes[0m
+[16:12:23.824][0;36m[D][micro_wake_word:051][1;31m[mww][0;36m: Probed tensor arena size: 16656 bytes[0m
+[16:13:03.069][0;32m[I][safe_mode:142]: Boot seems successful; resetting boot loop counter[0m
+[16:13:07.823][0;36m[D][preferences:148]: Writing 1 items: 0 cached, 1 written, 0 failed[0m
+[16:17:16.300][0;36m[D][wifi:2447]: Roam check skipped, signal good (-39 dBm, attempt 1/3)[0m
+[16:22:16.317][0;36m[D][wifi:2447]: Roam check skipped, signal good (-38 dBm, attempt 2/3)[0m
+[16:27:16.333][0;36m[D][wifi:2447]: Roam check skipped, signal good (-40 dBm, attempt 3/3)[0m
+[16:27:50.409] === serial link dropped (device reports readiness to read but returned no data (device disconnected or multiple access on port?)); device likely reset -- reconnecting ===
+[16:27:51.277] === serial link dropped (device reports readiness to read but returned no data (device disconnected or multiple access on port?)); device likely reset -- reconnecting ===
+[16:27:51.826][0;6m[D][0m
+[16:27:52.370][0;36m[D][voice_assistant:761]: Event Type: 11[0m
+[16:27:52.370][0;36m[D][voice_assistant:964]: Starting STT by VAD[0m
+[16:27:53.088][0;36m[D][voice_assistant:761]: Event Type: 12[0m
+[16:27:53.088][0;36m[D][voice_assistant:968]: STT by VAD end[0m
+[16:27:53.090][0;36m[D][voice_assistant:607]: State changed from STREAMING_MICROPHONE to STOP_MICROPHONE[0m
+[16:27:53.090][0;36m[D][voice_assistant:614]: Desired state set to AWAITING_RESPONSE[0m
+[16:27:53.108][0;36m[D][voice_assistant:607]: State changed from STOP_MICROPHONE to STOPPING_MICROPHONE[0m
+[16:27:53.126][0;36m[D][voice_assistant:607]: State changed from STOPPING_MICROPHONE to AWAITING_RESPONSE[0m
+[16:27:53.714][0;36m[D][voice_assistant:761]: Event Type: 0[0m
+[16:27:53.715][1;31m[E][voice_assistant:936]: Error: stt-no-text-recognized - No text recognized[0m
+[16:27:53.716][0;36m[D][voice_assistant:741]: Signaling stop[0m
+[16:27:53.717][0;36m[D][voice_assistant:607]: State changed from AWAITING_RESPONSE to STOP_MICROPHONE[0m
+[16:27:53.717][0;36m[D][voice_assistant:614]: Desired state set to IDLE[0m
+[16:27:53.719][0;36m[D][voice_assistant:761]: Event Type: 2[0m
+[16:27:53.719][0;36m[D][voice_assistant:903]: Assist Pipeline ended[0m
+[16:27:53.738][0;36m[D][voice_assistant:607]: State changed from STOP_MICROPHONE to IDLE[0m
+[16:28:19.693] === serial link dropped (device reports readiness to read but returned no data (device disconnected or multiple access on port?)); device likely reset -- reconnecting ===
+[16:28:20.475] === serial link dropped (device reports readiness to read but returned no data (device disconnected or multiple access on port?)); device likely reset -- reconnecting ===
+[16:28:22.009][
+[16:28:22.818] === serial link dropped (device reports readiness to read but returned no data (device disconnected or multiple access on port?)); device likely reset -- reconnecting ===
+[16:28:24.064] === serial link dropped (device reports readiness to read but returned no data (device disconnected or multiple access on port?)); device likely reset -- reconnecting ===
+[16:28:26.365]0;36m[tTyp: 6[;36m[D][voice[
+[16:28:26.367] === serial link dropped (device reports readiness to read but returned no data (device disconnected or multiple access on port?)); device likely reset -- reconnecting ===
+[16:33:20.018][0o
+[16:48:57.511] === serial link dropped (device reports readiness to read but returned no data (device disconnected or multiple access on port?)); device likely reset -- reconnecting ===
+[16:48:58.316] === serial link dropped (device reports readiness to read but returned no data (device disconnected or multiple access on port?)); device likely reset -- reconnecting ===
+[16:48:59.849]0;36m[D][401]Sd[
+[16:49:00.620]0;36m[D][voice_assistant:761]:[0m
+[16:49:00.620] === serial link dropped (device reports readiness to read but returned no data (device disconnected or multiple access on port?)); device likely reset -- reconnecting ===
+[16:49:01.613][0;36pe: [0[;36m[D][vo STD e
+[16:49:01.614] === serial link dropped (device reports readiness to read but returned no data (device disconnected or multiple access on port?)); device likely reset -- reconnecting ===
+[16:53:58.874][0;36m[D]
+[17:00:54.052] === serial link dropped (device reports readiness to read but returned no data (device disconnected or multiple access on port?)); device likely reset -- reconnecting ===
+[17:17:11.797] === capture ended after 60 min, 12 link drop(s) ===

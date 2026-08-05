@@ -81,6 +81,8 @@ esp32:
       CONFIG_MBEDTLS_SSL_PROTO_TLS1_3: "y"  # TLS1.3 support isn't enabled by default in IDF 5.1.5
 
 wifi:
+  ssid: !secret ssid
+  password: !secret wappw
   id: wifi_id
   fast_connect: ${hidden_ssid}
   on_connect:
@@ -125,7 +127,10 @@ i2c:
 
 psram:
   mode: octal
-  speed: 80MHz
+  # HARDWARE WORKAROUND -- do not revert to 80MHz on this unit. Its octal PSRAM is not stable
+  # at the rated speed: stock 26.6.0 firmware panicked 17 times in 26 minutes, this halves the
+  # clock and it has run clean for hours. Costs some wake-word latency. See HARDWARE-NOTES.md.
+  speed: 40MHz
   ignore_not_found: false  # The VPE has PSRAM, so this is safe. Allows configuring WiFi driver to use more resources (done automatically by the speaker media player)
 
 globals:

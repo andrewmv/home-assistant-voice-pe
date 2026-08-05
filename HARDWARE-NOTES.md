@@ -1,0 +1,111 @@
+# Hardware notes — this unit
+
+This fork exists to work around a **hardware defect in one specific Voice PE unit**.
+It is not a general fix and should not be flashed onto healthy hardware.
+
+| | |
+|---|---|
+| Factory MAC (eFuse BLOCK1) | `d8:3b:da:73:f4:34` |
+| Nabu Casa custom MAC (BLOCK3) | `20:f8:3b:09:ac:22` |
+| Diagnosed | 2026-08-04, against upstream tag `26.6.0` |
+
+`esptool` reports the factory MAC; ESPHome reports the custom one, because
+`get_mac_address_raw()` prefers eFuse BLOCK3 when a custom MAC is burned. Same chip —
+worth knowing before concluding you're looking at two different devices.
+
+## Symptom
+
+Constant, random kernel panics with no stable signature — typically within 30s to
+10min of boot, worse under wake-word inference. Crashes landed in `mdns`, `kiss_fftr`,
+lwIP socket receive, FreeRTOS `ulTaskGenericNotifyTake`, ESP-IDF `ringbuf`, Espressif's
+closed-source WiFi PHY blob, and TFLite kernels — **never twice in the same place**,
+across `IllegalInstruction`, `InstrFetchProhibited`, `LoadProhibited`, `StoreProhibited`,
+watchdog and heap-assert faults. Several had program counters at unmapped garbage
+addresses (e.g. `PC = 0xf0de1e1e`).
+
+## Root cause
+
+The in-package octal PSRAM is not reliable at the 80MHz the stock firmware configures.
+
+The stock config sets `CONFIG_SPIRAM_RODATA` and `CONFIG_SPIRAM_FETCH_INSTRUCTIONS`,
+which relocate executable code and read-only data into PSRAM to speed up microWakeWord.
+That means a single marginal PSRAM read can corrupt *anything* — including the next
+instruction the CPU fetches. Hence corruption appearing everywhere at once, and garbage
+PCs, rather than a repeatable fault in one subsystem.
+
+## Fix
+
+One line, in `home-assistant-voice.yaml`:
+
+```yaml
+psram:
+  mode: octal
+  speed: 40MHz   # was 80MHz
+```
+
+Halving the clock roughly doubles timing margin. Wake-word latency is measurably
+slower but subjectively fine.
+
+The PSRAM die is co-packaged with the ESP32-S3, so there is no component-level repair
+available — the underclock is the permanent fix.
+
+## Evidence
+
+Identical configuration, identical hardware, only the PSRAM clock changed:
+
+| build | panics | reboots | window |
+|---|---|---|---|
+| official `26.6.0` factory image @ 80MHz | 17 | 24 | 26 min |
+| same config @ 40MHz | 0 | 0 | 60 min capture, hours since |
+
+Captured in `stock-burnin-26.6.0.log` and `burnin-psram40.log`. The stock run used the
+checksum-verified official release binary (sha256 matched both the published `.sha256`
+asset and `firmware.esphome.io`'s manifest) — no custom code involved, which is what
+established this as hardware rather than a firmware regression.
+
+## ⚠️ Do not take stock OTA updates
+
+`home-assistant-voice.factory.yaml` includes an `update:` platform pointed at
+`firmware.esphome.io`. **Any official firmware sets `psram: speed: 80MHz` and returns
+this unit to a crash loop.** It must run self-built firmware from this branch. Consider
+disabling that update entity in Home Assistant.
+
+## Ruled out — don't re-chase these
+
+- **Thermal.** A blower on a cold boot changed nothing; the chip was never measurably warm.
+- **External PSU.** Symptoms followed the device across multiple supplies.
+- **Brownout.** Zero brownout-detector trips across 20+ panics; every reset reason was
+  `RTC_SW_CPU_RST` (the panic handler), never a power reset.
+- **`CONFIG_SPIRAM_MEMTEST`.** Already enabled and passing on every boot — but it is
+  explicitly "rudimentary", runs once, cold and idle, and does not catch marginal timing
+  under sustained load.
+- **Build environment.** The official prebuilt binary fails identically.
+
+## Debugging notes for next time
+
+Two things cost time and are worth knowing:
+
+- `CONFIG_FREERTOS_WATCHPOINT_END_OF_STACK` double-faults inside the panic handler: the
+  watchpoint is still armed on the crashed task's stack when the coredump generator walks
+  that same task, masking the real fault.
+- Heap tracing's per-alloc backtrace capture overflows the `ipc1` task's 1280-byte default
+  stack when an allocation lands there during cross-core dispatch. Raise
+  `CONFIG_ESP_IPC_TASK_STACK_SIZE` if enabling it.
+- Running `heap_caps_check_integrity_all()` on every mww inference cycle starves the audio
+  ring buffer and manufactures I2S timeouts that look like real symptoms. Throttle it.
+
+A heavily instrumented config from the investigation is kept locally at
+`home-assistant-voice.yaml.diagnostics-backup` (gitignored).
+
+## Out-of-tree patches
+
+The build additionally carries two ESPHome patches applied directly in the venv's
+`site-packages`. Neither is related to the PSRAM fault; both work around genuine upstream
+bugs and will be lost if the venv is rebuilt:
+
+- `components/mdns/__init__.py` — `ref="1.11.0"` → `"1.11.3"`. ESPHome hardcodes this
+  version, invisible to `esphome clean`. 1.11.1 fixed an out-of-bounds read parsing mDNS
+  A-records, which produced its own reproducible crash here.
+- `components/micro_wake_word/streaming_model.cpp` — reset `interpreter_` on a failed
+  `AllocateTensors()`/validation in `load_model_()`, so a retry is a clean attempt rather
+  than silently marking a half-built interpreter as loaded (esphome/esphome#17750).

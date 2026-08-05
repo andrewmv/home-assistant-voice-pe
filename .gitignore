@@ -138,3 +138,13 @@ sdkconfig.*
 .tests/
 
 /components
+
+# Local device credentials -- never commit
+secrets.yaml
+
+# Scratch serial captures from debugging sessions
+log*.txt
+*.diagnostics-backup
+
+# Downloaded stock firmware images (large; re-fetch with `gh release download`)
+stock-firmware-*/
