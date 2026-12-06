@@ -63,6 +63,30 @@ checksum-verified official release binary (sha256 matched both the published `.s
 asset and `firmware.esphome.io`'s manifest) — no custom code involved, which is what
 established this as hardware rather than a firmware regression.
 
+### Upstream 26.11.0 @ 40MHz (2026-12-06)
+
+Burn-in after merging upstream pre-release `26.11.0` (wake word audio, Sendspin), built
+with ESPHome 2026.11.2. Captured in `burnin-26.11.0-psram40.log`. Reboots are
+cross-checked against Home Assistant's availability history for the satellite entity,
+which also covers the periods when the serial capture wasn't running.
+
+| build | serial-logged | panics in log | unexplained reboots | notes |
+|---|---|---|---|---|
+| `27a6dbf` (2s verdict timeout) | 12:58–13:09 | 0 | **1, at ~13:13** | see below |
+| `a0789eb` (5s verdict timeout) | 13:19–13:38 (18 min) | 0 | 0 | 8 wake words, all completed |
+
+- **13:13:24 reconnect:** HA marked the device unavailable for 0.2s, which is what a
+  restart looks like. It falls in a gap where the serial console was in use outside the
+  capture, so no log covers it. It may have been the console program resetting the chip
+  when opening the port (DTR/RTS), or a real panic. Not a flash: those were at 12:58
+  and 13:19. Treat it as unexplained until a longer run shows no recurrence.
+- The 2s→5s timeout change only affects whether the voice pipeline completes; it doesn't
+  touch memory timing. Wake word audio does add PSRAM load (two 80KB ring buffers), so
+  this is the first burn-in to exercise it.
+- No `[E]` lines. The only warnings: an occasional `voice_assistant took a long time`
+  (62–66ms), a `debug` warning flag that set and cleared within a second, and
+  `Wake word detection is already running` when HA enabled wake word audio.
+
 ## ⚠️ Do not take stock OTA updates
 
 `home-assistant-voice.factory.yaml` includes an `update:` platform pointed at

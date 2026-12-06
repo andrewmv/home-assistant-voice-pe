@@ -1,0 +1,732 @@
+[12:58:12.211] === burn-in capture started (26.11.0 + psram 40MHz + mww fix, ESPHome 2026.11.2, 27a6dbf) ===
+INFO ESPHome 2026.11.0
+INFO Loaded validated config cache for home-assistant-voice.yaml, skipping validation.
+INFO Starting log output from /dev/ttyACM0 with baud rate 115200
+[12:58:12.543]e:205]: Unsuccessful boot attempts: 0
+[12:58:12.543][D][preferences:255]: Writing 1 items: 0 cached, 1 written, 0 failed
+[12:58:12.543][I][app:073]: Running through setup()
+[12:58:12.543][I][i2c:307]: Performing bus recovery
+[12:58:12.543][D][template.select:033]: State from initial (no valid stored index): Slightly sensitive
+[12:58:12.543][C][voice_kit:017]: Setting up Voice Kit...
+[12:58:12.543][I][voice_kit:321]: DFU version: 1.3.1
+[12:58:13.987][C][wifi:[D][wifi:1699]: Found networks:
+[12:58:13.988][I][wifi:1670]: - 'BleatBand' (10:0C:6B:DC:51:BC) ▂▄▆█ Ch: 4 -23dB P:0
+[12:58:13.989][I][wifi:1670]: - 'BleatBand' (6C:CD:D6:08:CC:66) ▂▄▆█ Ch: 4 -43dB P:0
+[12:58:13.990][I][wifi:1670]: - 'BleatBand' (38:94:ED:6C:1B:E7) ▂▄▆█ Ch: 4 -46dB P:0
+[12:58:13.991][D][wifi:2108]: Retry phase: INITIAL_CONNECT → SCAN_CONNECTING
+[12:58:13.993][I][wifi:1309]: Connecting to 'BleatBand' (10:0C:6B:DC:51:BC) (priority 0, attempt 1/2 in phase SCAN_CONNECTING)...
+[12:58:14.140][D][wifi_esp32:1116]: IPv6 link-local address created
+[12:58:16.173][I][wifi:1821]: Connected
+[12:58:16.174][C][wifi:1461]:   IP Address: 192.168.10.165
+[12:58:16.175][C][wifi:1461]:   IP Address: fe80::22f8:3bff:fe09:ac22
+[12:58:16.176][C][wifi:1472]:   SSID: 'BleatBand'
+[12:58:16.176][C][wifi:1472]:   BSSID: 10:0C:6B:DC:51:BC
+[12:58:16.176][C][wifi:1472]:   Hostname: 'home-assistant-voice-09ac22'
+[12:58:16.177][C][wifi:1472]:   Signal strength: -22 dB ▂▄▆█
+[12:58:16.177][C][wifi:1472]:   Channel: 4
+[12:58:16.177][C][wifi:1472]:   Subnet: 255.255.224.0
+[12:58:16.178][C][wifi:1472]:   Gateway: 192.168.0.1
+[12:58:16.178][C][wifi:1472]:   DNS1: 192.168.0.1
+[12:58:16.178][C][wifi:1472]:   DNS2: 0.0.0.0
+[12:58:16.202][W][component:325]: wifi cleared Warning flag
+[12:58:16.204][D][esp-idf:000][SsProto]: I (8816) sendspin.ws_server: Starting server on port: 8928 (max connections: 4)
+[12:58:16.626][D][esp-idf:000][httpd]: D (19789) sendspin.ws_server: New client connection on socket 56
+[12:58:16.632][D][esp-idf:000][httpd]: D (19793) sendspin.ws_server: WebSocket upgrade complete on socket 56, delivering connection
+[12:58:16.633][D][esp-idf:000][SsProto]: D (19794) sendspin.conn_mgr: Admitting new connection into the nursery
+[12:58:16.642][D][esp-idf:000][SsProto]: D (19804) sendspin.noise_handshake: server/init received: server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E
+[12:58:16.676][D][esp-idf:000][SsProto]: D (19839) sendspin.noise_handshake: handshake: psk_id='GFsV9tLaSQm9HcFWpKsgYQOr7wFTvNUtkmFwuVz3zoo' psk_category='sn'
+[12:58:16.714][D][esp-idf:000][SsProto]: I (19873) sendspin.noise_handshake: Noise handshake complete: server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E psk_category=2
+[12:58:16.716][D][esp-idf:000][SsProto]: I (19874) sendspin.connection: Noise transport active (server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E, psk_category=2)
+[12:58:16.728][D][esp-idf:000][SsProto]: D (19891) sendspin.client: Connected to server 'Music Assistant (d5369777-music-assistant)' (server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E)
+[12:58:16.739][D][esp-idf:000][SsProto]: D (19901) sendspin.client: server/activate received (activities_count=0)
+[12:58:16.742][D][esp-idf:000][SsProto]: I (19903) sendspin.conn_mgr: Connection admitted: server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E
+[12:58:16.744][D][esp-idf:000]: D (19908) sendspin.client: Group update - state: stopped, id: TmzYkHKKagyBCBLNTpJTjpBr7Q7AC7N11duMBhy3Hx4, name: Home Assistant Voice 09ac22
+[12:58:16.816][D][esp-idf:000][SsProto]: D (19979) sendspin.client: server/activate received (activities_count=0)
+[12:58:30.503][D][api:328]: Accept 192.168.1.106
+[12:58:30.504][W][component:325]: api cleared Warning flag
+[12:58:30.539][D][api.connection:2854]: Home Assistant 2026.12.0 (192.168.1.106): connected
+[12:58:30.645][D][voice_assistant:740]: Wake word audio not requested
+[12:58:30.646][D][micro_wake_word:539]: Starting wake word detection
+[12:58:30.664][D][micro_wake_word:557]: State changed from STOPPED to STARTING
+[12:58:30.681][D][micro_wake_word:442]: Inference task has started, attempting to allocate memory for buffers
+[12:58:30.681][D][micro_wake_word:447]: Inference task is running
+[12:58:30.682][D][micro_wake_word:557]: State changed from STARTING to DETECTING_WAKE_WORD
+[12:58:30.683][D][ring_buffer:041][mww]: Created ring buffer with size 3840
+[12:58:30.777][D][esp-idf:000][SsProto]: I (33890) sendspin.client: noise/handshake received in-band: starting re-handshake
+[12:58:30.778][D][micro_wake_word:060][mww]: Probed tensor arena size: 34544 bytes
+[12:58:30.779][D][micro_wake_word:060][mww]: Probed tensor arena size: 16656 bytes
+[12:58:30.781][D][esp-idf:000][SsProto]: D (33927) sendspin.noise_handshake: re-handshake: psk_id='iCor7C2eqIsCY2eczVgex00IS_7vlpB-SoyxQa0xHf4' psk_category='pr'
+[12:58:30.799][D][esp-idf:000][SsProto]: I (33961) sendspin.noise_handshake: Re-handshake complete: server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E psk_category=1
+[12:58:30.801][D][esp-idf:000][SsProto]: I (33962) sendspin.connection: Noise re-handshake complete: server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E psk_category=1; awaiting server/activate
+[12:58:30.846][D][esp-idf:000][SsProto]: D (34005) sendspin.client: server/activate received (activities_count=1)
+[12:58:30.848][D][esp-idf:000][SsProto]: I (34006) sendspin.conn_mgr: Activate selects pairing (pairing_psk): entering pairing for server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E
+[12:58:30.851][D][esp-idf:000][SsProto]: I (34007) sendspin.conn_mgr: Sending client/pair-init (pairing_psk) for server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E
+[12:58:30.852][D][esp-idf:000][SsProto]: I (34008) sendspin.conn_mgr: Sending client/pair-finalize for server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E
+[12:58:30.954][D][preferences:255]: Writing 3 items: 1 cached, 2 written, 0 failed
+[12:58:30.956][D][esp-idf:000][SsProto]: I (34114) sendspin.client: server/pair-finalize: storing pairing record (psk_id=NG_h7SOqy2cSysqpKpLSUJG4iI1nJA_tcMRvCciPMzI)
+[12:58:30.969][D][esp-idf:000][SsProto]: I (34132) sendspin.client: noise/handshake received in-band: starting re-handshake
+[12:58:31.003][D][esp-idf:000][SsProto]: D (34166) sendspin.noise_handshake: re-handshake: psk_id='NG_h7SOqy2cSysqpKpLSUJG4iI1nJA_tcMRvCciPMzI' psk_category='lt'
+[12:58:31.039][D][esp-idf:000][SsProto]: I (34201) sendspin.noise_handshake: Re-handshake complete: server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E psk_category=0
+[12:58:31.043][D][esp-idf:000][SsProto]: I (34202) sendspin.connection: Noise re-handshake complete: server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E psk_category=0; awaiting server/activate
+[12:58:31.051][D][esp-idf:000][SsProto]: D (34212) sendspin.client: server/activate received (activities_count=0)
+[12:59:07.456][I][safe_mode:150]: Boot seems successful; resetting boot loop counter
+[12:59:10.204][D][preferences:255]: Writing 1 items: 0 cached, 1 written, 0 failed
+[12:59:19.039][D][micro_wake_word:503]: Detected 'Okay Nabu' with sliding average probability is 0.91 and max probability is 1.00
+[12:59:19.091][D][speaker_source_media_player:304]: State changed to ANNOUNCING
+[12:59:19.174][D][ring_buffer:041]: Created ring buffer with size 9600
+[12:59:19.192][D][speaker_mixer:369]: Starting
+[12:59:19.232][D][i2s_audio.speaker:095]: Starting
+[12:59:19.233][D][ring_buffer:041][speaker_task]: Created ring buffer with size 38400
+[12:59:19.342][D][voice_assistant:791]: State changed from IDLE to START_MICROPHONE
+[12:59:19.342][D][voice_assistant:804]: Desired state set to START_PIPELINE
+[12:59:19.347][D][voice_assistant:407]: Starting Microphone
+[12:59:19.347][D][ring_buffer:041]: Created ring buffer with size 16384
+[12:59:19.348][D][ring_buffer:041]: Created ring buffer with size 16384
+[12:59:19.349][D][voice_assistant:791]: State changed from START_MICROPHONE to STARTING_MICROPHONE
+[12:59:19.367][D][voice_assistant:791]: State changed from STARTING_MICROPHONE to START_PIPELINE
+[12:59:19.384][D][voice_assistant:435]: Requesting start
+[12:59:19.386][D][voice_assistant:791]: State changed from START_PIPELINE to STARTING_PIPELINE
+[12:59:19.392][D][voice_assistant:835]: Client started, streaming microphone
+[12:59:19.393][D][voice_assistant:791]: State changed from STARTING_PIPELINE to STREAMING_MICROPHONE
+[12:59:19.394][D][voice_assistant:804]: Desired state set to STREAMING_MICROPHONE
+[12:59:19.395][D][voice_assistant:1005]: Event Type: 1
+[12:59:19.396][D][voice_assistant:1008]: Assist Pipeline running
+[12:59:19.400][D][voice_assistant:1005]: Event Type: 3
+[12:59:19.400][D][voice_assistant:1041]: STT started
+[12:59:19.955][D][esp-idf:000][md_decoder]: D (83116) micro_decoder.decoder_source: Decode finished
+[12:59:19.956][D][speaker_source_media_player:304]: State changed to IDLE
+[12:59:20.510][D][speaker_mixer:387]: Stopped
+[12:59:21.303][D][voice_assistant:1005]: Event Type: 11
+[12:59:21.304][D][voice_assistant:1232]: Starting STT by VAD
+[12:59:22.133][D][voice_assistant:1005]: Event Type: 12
+[12:59:22.133][D][voice_assistant:1236]: STT by VAD end
+[12:59:22.134][D][voice_assistant:791]: State changed from STREAMING_MICROPHONE to STOP_MICROPHONE
+[12:59:22.135][D][voice_assistant:804]: Desired state set to AWAITING_RESPONSE
+[12:59:22.153][D][voice_assistant:791]: State changed from STOP_MICROPHONE to STOPPING_MICROPHONE
+[12:59:22.171][D][voice_assistant:791]: State changed from STOPPING_MICROPHONE to AWAITING_RESPONSE
+[12:59:22.733][D][voice_assistant:1005]: Event Type: 4
+[12:59:22.734][D][voice_assistant:1063]: Speech recognised as: " Never mind."
+[12:59:22.737][D][voice_assistant:1005]: Event Type: 5
+[12:59:22.738][D][voice_assistant:1068]: Intent started
+[12:59:25.095][D][voice_assistant:1005]: Event Type: 6
+[12:59:25.095][D][voice_assistant:1005]: Event Type: 2
+[12:59:25.095][D][voice_assistant:1162]: Assist Pipeline ended
+[12:59:25.095][D][voice_assistant:791]: State changed from AWAITING_RESPONSE to IDLE
+[12:59:25.095][D][voice_assistant:804]: Desired state set to IDLE
+[12:59:37.887][D][micro_wake_word:503]: Detected 'Okay Nabu' with sliding average probability is 0.90 and max probability is 0.98
+[12:59:37.954][D][speaker_source_media_player:304]: State changed to ANNOUNCING
+[12:59:37.974][D][ring_buffer:041]: Created ring buffer with size 9600
+[12:59:37.991][D][speaker_mixer:369]: Starting
+[12:59:38.189][D][voice_assistant:791]: State changed from IDLE to START_MICROPHONE
+[12:59:38.190][D][voice_assistant:804]: Desired state set to START_PIPELINE
+[12:59:38.191][D][voice_assistant:407]: Starting Microphone
+[12:59:38.192][D][ring_buffer:041]: Created ring buffer with size 16384
+[12:59:38.193][D][ring_buffer:041]: Created ring buffer with size 16384
+[12:59:38.195][D][voice_assistant:791]: State changed from START_MICROPHONE to STARTING_MICROPHONE
+[12:59:38.197][D][voice_assistant:791]: State changed from STARTING_MICROPHONE to START_PIPELINE
+[12:59:38.214][D][voice_assistant:435]: Requesting start
+[12:59:38.216][D][voice_assistant:791]: State changed from START_PIPELINE to STARTING_PIPELINE
+[12:59:38.224][D][voice_assistant:835]: Client started, streaming microphone
+[12:59:38.225][D][voice_assistant:791]: State changed from STARTING_PIPELINE to STREAMING_MICROPHONE
+[12:59:38.226][D][voice_assistant:804]: Desired state set to STREAMING_MICROPHONE
+[12:59:38.228][D][voice_assistant:1005]: Event Type: 1
+[12:59:38.228][D][voice_assistant:1008]: Assist Pipeline running
+[12:59:38.230][D][voice_assistant:1005]: Event Type: 3
+[12:59:38.230][D][voice_assistant:1041]: STT started
+[12:59:38.744][D][esp-idf:000][md_decoder]: D (101906) micro_decoder.decoder_source: Decode finished
+[12:59:38.763][D][speaker_source_media_player:304]: State changed to IDLE
+[12:59:39.277][D][voice_assistant:1005]: Event Type: 11
+[12:59:39.277][D][voice_assistant:1232]: Starting STT by VAD
+[12:59:39.296][D][speaker_mixer:387]: Stopped
+[12:59:40.263][D][voice_assistant:1005]: Event Type: 12
+[12:59:40.264][D][voice_assistant:1236]: STT by VAD end
+[12:59:40.265][D][voice_assistant:791]: State changed from STREAMING_MICROPHONE to STOP_MICROPHONE
+[12:59:40.266][D][voice_assistant:804]: Desired state set to AWAITING_RESPONSE
+[12:59:40.284][D][voice_assistant:791]: State changed from STOP_MICROPHONE to STOPPING_MICROPHONE
+[12:59:40.301][D][voice_assistant:791]: State changed from STOPPING_MICROPHONE to AWAITING_RESPONSE
+[12:59:40.448][D][voice_assistant:1005]: Event Type: 4
+[12:59:40.449][D][voice_assistant:1063]: Speech recognised as: " on a toasty time."
+[12:59:40.450][D][voice_assistant:1005]: Event Type: 5
+[12:59:40.451][D][voice_assistant:1068]: Intent started
+[12:59:41.001][D][voice_assistant:1005]: Event Type: 6
+[12:59:41.003][D][voice_assistant:1005]: Event Type: 7
+[12:59:41.004][D][voice_assistant:1121]: Response: "Sorry, I couldn't understand that"
+[12:59:41.006][D][voice_assistant:1005]: Event Type: 8
+[12:59:41.007][D][voice_assistant:1143]: Response URL: "https://habitat.ibex.social/api/tts_proxy/WDwTtk9BuVr0OxfmADc3QQ.flac"
+[12:59:41.009][D][voice_assistant:791]: State changed from AWAITING_RESPONSE to STREAMING_RESPONSE
+[12:59:41.009][D][voice_assistant:804]: Desired state set to STREAMING_RESPONSE
+[12:59:41.011][D][voice_assistant:1005]: Event Type: 2
+[12:59:41.011][D][voice_assistant:1162]: Assist Pipeline ended
+[12:59:41.046][D][debug:067]: Free Heap Size: 74212 bytes
+[12:59:41.047][W][component:290]: debug set Warning flag: unspecified
+[12:59:42.048][W][component:325]: debug cleared Warning flag
+[12:59:43.134][D][esp-idf:000][md_reader]: D (106295) micro_decoder.http_client: Connected: status=200 content-type='audio/flac'
+[12:59:43.137][D][esp-idf:000][md_reader]: I (106298) micro_decoder.audio_reader: Streaming https://habitat.ibex.social/api/tts_proxy/WDwTtk9BuVr0OxfmADc3QQ.flac (FLAC)
+[12:59:43.170][D][speaker_source_media_player:304]: State changed to ANNOUNCING
+[12:59:43.172][D][esp-idf:000][md_reader]: D (106332) micro_decoder.audio_reader: HTTP read complete
+[12:59:43.174][D][esp-idf:000][md_reader]: D (106336) micro_decoder.decoder_source: Reader finished
+[12:59:43.246][D][ring_buffer:041]: Created ring buffer with size 9600
+[12:59:43.248][D][speaker_mixer:369]: Starting
+[12:59:44.198][D][micro_wake_word:060][mww]: Probed tensor arena size: 18256 bytes
+[12:59:45.005][D][esp-idf:000][md_decoder]: D (108166) micro_decoder.decoder_source: Decode finished
+[12:59:45.006][D][speaker_source_media_player:304]: State changed to IDLE
+[12:59:45.023][D][voice_assistant:622]: Announcement finished playing
+[12:59:45.024][D][voice_assistant:791]: State changed from STREAMING_RESPONSE to RESPONSE_FINISHED
+[12:59:45.025][D][voice_assistant:804]: Desired state set to RESPONSE_FINISHED
+[12:59:45.043][D][voice_assistant:791]: State changed from RESPONSE_FINISHED to IDLE
+[12:59:45.044][D][voice_assistant:804]: Desired state set to IDLE
+[12:59:45.511][D][speaker_mixer:387]: Stopped
+[13:02:16.323][D][voice_assistant:740]: Wake word audio requested
+[13:02:16.324][D][ring_buffer:041]: Created ring buffer with size 80000
+[13:02:16.325][D][ring_buffer:041]: Created ring buffer with size 80000
+[13:02:16.325][D][voice_assistant:1429]: Buffering wake word audio
+[13:02:16.326][W][micro_wake_word:535]: Wake word detection is already running
+[13:02:37.916][D][micro_wake_word:503]: Detected 'Okay Nabu' with sliding average probability is 0.64 and max probability is 0.97
+[13:02:37.917][D][voice_assistant:791]: State changed from IDLE to START_MICROPHONE
+[13:02:37.918][D][voice_assistant:804]: Desired state set to START_PIPELINE
+[13:02:37.956][D][voice_assistant:407]: Starting Microphone
+[13:02:37.958][D][voice_assistant:791]: State changed from START_MICROPHONE to STARTING_MICROPHONE
+[13:02:37.975][D][voice_assistant:791]: State changed from STARTING_MICROPHONE to START_PIPELINE
+[13:02:37.992][D][voice_assistant:435]: Requesting start
+[13:02:37.993][D][voice_assistant:470]: Sending 48000/48000 bytes of wake word audio for okay_nabu
+[13:02:37.995][D][voice_assistant:498]: Streaming microphone
+[13:02:37.996][D][voice_assistant:791]: State changed from START_PIPELINE to STREAMING_MICROPHONE
+[13:02:37.997][D][voice_assistant:804]: Desired state set to STREAMING_MICROPHONE
+[13:02:38.081][W][component:446]: voice_assistant took a long time for an operation (66 ms), max is 50 ms
+[13:02:38.083][D][voice_assistant:1005]: Event Type: 1
+[13:02:38.084][D][voice_assistant:1008]: Assist Pipeline running
+[13:02:39.999][W][voice_assistant:502]: Wake word was not accepted or rejected in time
+[13:02:39.999][D][voice_assistant:981]: Signaling stop
+[13:02:40.001][D][voice_assistant:791]: State changed from STREAMING_MICROPHONE to STOP_MICROPHONE
+[13:02:40.002][D][voice_assistant:804]: Desired state set to IDLE
+[13:02:40.008][D][voice_assistant:791]: State changed from STOP_MICROPHONE to IDLE
+[13:02:40.012][D][voice_assistant:1005]: Event Type: 2
+[13:02:40.013][D][voice_assistant:1162]: Assist Pipeline ended
+[13:03:16.191][D][wifi:2807]: Roam check skipped, signal good (-21 dBm, attempt 1/3)
+[13:03:47.514][D][micro_wake_word:503]: Detected 'Okay Nabu' with sliding average probability is 0.65 and max probability is 0.93
+[13:03:47.516][D][voice_assistant:791]: State changed from IDLE to START_MICROPHONE
+[13:03:47.516][D][voice_assistant:804]: Desired state set to START_PIPELINE
+[13:03:47.555][D][voice_assistant:407]: Starting Microphone
+[13:03:47.556][D][voice_assistant:791]: State changed from START_MICROPHONE to STARTING_MICROPHONE
+[13:03:47.573][D][voice_assistant:791]: State changed from STARTING_MICROPHONE to START_PIPELINE
+[13:03:47.591][D][voice_assistant:435]: Requesting start
+[13:03:47.592][D][voice_assistant:470]: Sending 48000/48000 bytes of wake word audio for okay_nabu
+[13:03:47.594][D][voice_assistant:498]: Streaming microphone
+[13:03:47.595][D][voice_assistant:791]: State changed from START_PIPELINE to STREAMING_MICROPHONE
+[13:03:47.596][D][voice_assistant:804]: Desired state set to STREAMING_MICROPHONE
+[13:03:47.666][D][voice_assistant:1005]: Event Type: 1
+[13:03:47.667][D][voice_assistant:1008]: Assist Pipeline running
+[13:03:49.579][D][voice_assistant:1005]: Event Type: 10
+[13:03:49.580][D][voice_assistant:1022]: Wake word detected
+[13:03:49.629][D][voice_assistant:1005]: Event Type: 3
+[13:03:49.629][D][voice_assistant:1041]: STT started
+[13:03:53.978][D][voice_assistant:1005]: Event Type: 11
+[13:03:53.979][D][voice_assistant:1232]: Starting STT by VAD
+[13:03:55.861][D][voice_assistant:1005]: Event Type: 12
+[13:03:55.861][D][voice_assistant:1236]: STT by VAD end
+[13:03:55.863][D][voice_assistant:791]: State changed from STREAMING_MICROPHONE to STOP_MICROPHONE
+[13:03:55.864][D][voice_assistant:804]: Desired state set to AWAITING_RESPONSE
+[13:03:55.865][D][voice_assistant:1005]: Event Type: 4
+[13:03:55.865][D][voice_assistant:1063]: Speech recognised as: " Never mind."
+[13:03:55.866][D][voice_assistant:1005]: Event Type: 5
+[13:03:55.867][D][voice_assistant:1068]: Intent started
+[13:03:55.868][D][voice_assistant:791]: State changed from STOP_MICROPHONE to AWAITING_RESPONSE
+[13:03:55.872][D][voice_assistant:1005]: Event Type: 6
+[13:03:55.873][D][voice_assistant:1005]: Event Type: 2
+[13:03:55.874][D][voice_assistant:1162]: Assist Pipeline ended
+[13:03:55.875][D][voice_assistant:791]: State changed from AWAITING_RESPONSE to IDLE
+[13:03:55.875][D][voice_assistant:804]: Desired state set to IDLE
+[13:04:04.586][D][micro_wake_word:503]: Detected 'Okay Nabu' with sliding average probability is 0.63 and max probability is 0.98
+[13:04:04.587][D][voice_assistant:791]: State changed from IDLE to START_MICROPHONE
+[13:04:04.588][D][voice_assistant:804]: Desired state set to START_PIPELINE
+[13:04:04.626][D][voice_assistant:407]: Starting Microphone
+[13:04:04.627][D][voice_assistant:791]: State changed from START_MICROPHONE to STARTING_MICROPHONE
+[13:04:04.644][D][voice_assistant:791]: State changed from STARTING_MICROPHONE to START_PIPELINE
+[13:04:04.662][D][voice_assistant:435]: Requesting start
+[13:04:04.663][D][voice_assistant:470]: Sending 48000/48000 bytes of wake word audio for okay_nabu
+[13:04:04.665][D][voice_assistant:498]: Streaming microphone
+[13:04:04.667][D][voice_assistant:791]: State changed from START_PIPELINE to STREAMING_MICROPHONE
+[13:04:04.668][D][voice_assistant:804]: Desired state set to STREAMING_MICROPHONE
+[13:04:04.748][D][voice_assistant:1005]: Event Type: 1
+[13:04:04.749][D][voice_assistant:1008]: Assist Pipeline running
+[13:04:06.669][W][voice_assistant:502]: Wake word was not accepted or rejected in time
+[13:04:06.670][D][voice_assistant:981]: Signaling stop
+[13:04:06.671][D][voice_assistant:791]: State changed from STREAMING_MICROPHONE to STOP_MICROPHONE
+[13:04:06.672][D][voice_assistant:804]: Desired state set to IDLE
+[13:04:06.676][D][voice_assistant:791]: State changed from STOP_MICROPHONE to IDLE
+[13:04:06.678][D][voice_assistant:1005]: Event Type: 2
+[13:04:06.678][D][voice_assistant:1162]: Assist Pipeline ended
+[13:08:16.205][D][wifi:2807]: Roam check skipped, signal good (-19 dBm, attempt 2/3)
+[13:08:40.009]0;36m[D][micro_wake_word:503]: Detected 'Okay Nabu' with sliding average probability is 0.63 and max probability is 0.99
+[13:08:40.010][D][voice_assistant:791]: State changed from IDLE to START_MICROPHONE
+[13:08:40.010][D][voice_assistant:804]: Desired state set to START_PIPELINE
+[13:08:40.049][D][voice_assistant:407]: Starting Microphone
+[13:08:40.050][D][voice_assistant:791]: State changed from START_MICROPHONE to STARTING_MICROPHONE
+[13:08:40.067][D][voice_assistant:791]: State changed from STARTING_MICROPHONE to START_PIPELINE
+[13:08:40.084][D][voice_assistant:435]: Requesting start
+[13:08:40.085][D][voice_assistant:470]: Sending 48000/48000 bytes of wake word audio for okay_nabu
+[13:08:40.087][D][voice_assistant:498]: Streaming microphone
+[13:08:40.088][D][voice_assistant:791]: State changed from START_PIPELINE to STREAMING_MICROPHONE
+[13:08:40.089][D][voice_assistant:804]: Desired state set to STREAMING_MICROPHONE
+[13:08:40.165][D][voice_assistant:1005]: Event Type: 1
+[13:08:40.166][D][voice_assistant:1008]: Assist Pipeline running
+[13:08:42.090][W][voice_assistant:502]: Wake word was not accepted or rejected in time
+[13:08:42.091][D][voice_assistant:981]: Signaling stop
+[13:08:42.093][D][voice_assistant:791]: State changed from STREAMING_MICROPHONE to STOP_MICROPHONE
+[13:08:42.093][D][voice_assistant:804]: Desired state set to IDLE
+[13:08:42.097][D][voice_assistant:791]: State changed from STOP_MICROPHONE to IDLE
+[13:08:42.098][D][voice_assistant:1005]: Event Type: 2
+[13:08:42.099][D][voice_assistant:1162]: Assist Pipeline ended
+ERROR Serial port closed!
+[13:09:32.931] === capture restarted after 'Serial port closed' (no kernel USB disconnect event) ===
+INFO ESPHome 2026.11.0
+INFO Loaded validated config cache for home-assistant-voice.yaml, skipping validation.
+INFO Starting log output from /dev/ttyACM0 with baud rate 115200
+[13:19:19.921] === burn-in restarted on new build a0789eb (wake word verdict timeout 5s) ===
+INFO ESPHome 2026.11.0
+INFO Loaded validated config cache for home-assistant-voice.yaml, skipping validation.
+INFO Starting log output from /dev/ttyACM0 with baud rate 115200
+[13:19:20.243]32m[I][app:073]: Running through setup()
+[13:19:20.243][I][i2c:307]: Performing bus recovery
+[13:19:20.243][D][template.select:033]: State from initial (no valid stored index): Slightly sensitive
+[13:19:20.243][C][voice_kit:017]: Setting up Voice Kit...
+[13:19:20.244][I][voice_kit:321]: DFU version: 1.3.1
+[13:19:20.808][C][wifi:[I][wifi:1821]: Connected
+[13:19:20.809][C][wifi:1461]:   IP Address: 192.168.10.165
+[13:19:20.810][C][wifi:1461]:   IP Address: fe80::22f8:3bff:fe09:ac22
+[13:19:20.811][C][wifi:1472]:   SSID: 'BleatBand'
+[13:19:20.811][C][wifi:1472]:   BSSID: 38:94:ED:6C:1B:E7
+[13:19:20.811][C][wifi:1472]:   Hostname: 'home-assistant-voice-09ac22'
+[13:19:20.812][C][wifi:1472]:   Signal strength: -36 dB ▂▄▆█
+[13:19:20.812][C][wifi:1472]:   Channel: 4
+[13:19:20.812][C][wifi:1472]:   Subnet: 255.255.224.0
+[13:19:20.813][C][wifi:1472]:   Gateway: 192.168.0.1
+[13:19:20.813][C][wifi:1472]:   DNS1: 192.168.0.1
+[13:19:20.813][C][wifi:1472]:   DNS2: 0.0.0.0
+[13:19:20.837][W][component:325]: wifi cleared Warning flag
+[13:19:20.839][D][esp-idf:000][SsProto]: I (8955) sendspin.ws_server: Starting server on port: 8928 (max connections: 4)
+[13:19:21.078][D][esp-idf:000][httpd]: D (19696) sendspin.ws_server: New client connection on socket 56
+[13:19:21.080][D][esp-idf:000][httpd]: D (19699) sendspin.ws_server: WebSocket upgrade complete on socket 56, delivering connection
+[13:19:21.082][D][esp-idf:000][SsProto]: D (19699) sendspin.conn_mgr: Admitting new connection into the nursery
+[13:19:21.091][D][esp-idf:000][SsProto]: D (19711) sendspin.noise_handshake: server/init received: server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E
+[13:19:21.129][D][esp-idf:000][SsProto]: D (19749) sendspin.noise_handshake: handshake: psk_id='NG_h7SOqy2cSysqpKpLSUJG4iI1nJA_tcMRvCciPMzI' psk_category='lt'
+[13:19:21.167][D][esp-idf:000][SsProto]: I (19783) sendspin.noise_handshake: Noise handshake complete: server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E psk_category=0
+[13:19:21.168][D][esp-idf:000][SsProto]: I (19784) sendspin.connection: Noise transport active (server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E, psk_category=0)
+[13:19:21.187][D][esp-idf:000][SsProto]: D (19807) sendspin.client: Connected to server 'Music Assistant (d5369777-music-assistant)' (server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E)
+[13:19:21.196][D][esp-idf:000][SsProto]: D (19814) sendspin.client: server/activate received (activities_count=0)
+[13:19:21.197][D][esp-idf:000][SsProto]: I (19815) sendspin.conn_mgr: Connection admitted: server_id=Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E
+[13:19:21.199][D][esp-idf:000]: D (19821) sendspin.client: Group update - state: stopped, id: TmzYkHKKagyBCBLNTpJTjpBr7Q7AC7N11duMBhy3Hx4, name: Home Assistant Voice 09ac22
+[13:19:21.918][D][api:328]: Accept 192.168.1.106
+[13:19:21.920][W][component:325]: api cleared Warning flag
+[13:19:21.965][D][api.connection:2854]: Home Assistant 2026.12.0 (192.168.1.106): connected
+[13:19:22.023][D][voice_assistant:740]: Wake word audio not requested
+[13:19:22.024][D][micro_wake_word:539]: Starting wake word detection
+[13:19:22.035][D][micro_wake_word:557]: State changed from STOPPED to STARTING
+[13:19:22.051][D][micro_wake_word:442]: Inference task has started, attempting to allocate memory for buffers
+[13:19:22.051][D][micro_wake_word:447]: Inference task is running
+[13:19:22.052][D][micro_wake_word:557]: State changed from STARTING to DETECTING_WAKE_WORD
+[13:19:22.053][D][ring_buffer:041][mww]: Created ring buffer with size 3840
+[13:19:22.064][D][voice_assistant:740]: Wake word audio requested
+[13:19:22.065][D][ring_buffer:041]: Created ring buffer with size 80000
+[13:19:22.066][D][ring_buffer:041]: Created ring buffer with size 80000
+[13:19:22.067][D][voice_assistant:1429]: Buffering wake word audio
+[13:19:22.068][W][micro_wake_word:535]: Wake word detection is already running
+[13:19:22.096][D][micro_wake_word:060][mww]: Probed tensor arena size: 34544 bytes
+[13:20:05.942][D][micro_wake_word:503]: Detected 'Okay Nabu' with sliding average probability is 0.58 and max probability is 0.98
+[13:20:05.943][D][voice_assistant:791]: State changed from IDLE to START_MICROPHONE
+[13:20:05.944][D][voice_assistant:804]: Desired state set to START_PIPELINE
+[13:20:05.982][D][voice_assistant:407]: Starting Microphone
+[13:20:05.983][D][voice_assistant:791]: State changed from START_MICROPHONE to STARTING_MICROPHONE
+[13:20:06.001][D][voice_assistant:791]: State changed from STARTING_MICROPHONE to START_PIPELINE
+[13:20:06.017][D][voice_assistant:435]: Requesting start
+[13:20:06.019][D][voice_assistant:470]: Sending 48000/48000 bytes of wake word audio for okay_nabu
+[13:20:06.020][D][voice_assistant:498]: Streaming microphone
+[13:20:06.022][D][voice_assistant:791]: State changed from START_PIPELINE to STREAMING_MICROPHONE
+[13:20:06.023][D][voice_assistant:804]: Desired state set to STREAMING_MICROPHONE
+[13:20:06.076][D][voice_assistant:1005]: Event Type: 1
+[13:20:06.077][D][voice_assistant:1008]: Assist Pipeline running
+[13:20:08.021][D][voice_assistant:1005]: Event Type: 10
+[13:20:08.021][D][voice_assistant:1022]: Wake word detected
+[13:20:08.702][D][voice_assistant:1005]: Event Type: 3
+[13:20:08.702][D][voice_assistant:1041]: STT started
+[13:20:08.880][D][voice_assistant:1005]: Event Type: 11
+[13:20:08.880][D][voice_assistant:1232]: Starting STT by VAD
+[13:20:09.267][D][voice_assistant:1005]: Event Type: 12
+[13:20:09.268][D][voice_assistant:1236]: STT by VAD end
+[13:20:09.269][D][voice_assistant:791]: State changed from STREAMING_MICROPHONE to STOP_MICROPHONE
+[13:20:09.270][D][voice_assistant:804]: Desired state set to AWAITING_RESPONSE
+[13:20:09.271][D][voice_assistant:1005]: Event Type: 4
+[13:20:09.273][D][voice_assistant:1063]: Speech recognised as: " What time is it?"
+[13:20:09.274][D][voice_assistant:1005]: Event Type: 5
+[13:20:09.274][D][voice_assistant:1068]: Intent started
+[13:20:09.276][D][voice_assistant:791]: State changed from STOP_MICROPHONE to AWAITING_RESPONSE
+[13:20:09.369][D][voice_assistant:1005]: Event Type: 6
+[13:20:09.370][D][voice_assistant:1005]: Event Type: 7
+[13:20:09.371][D][voice_assistant:1121]: Response: "1:20 PM"
+[13:20:09.372][D][voice_assistant:1005]: Event Type: 8
+[13:20:09.373][D][voice_assistant:1143]: Response URL: "https://habitat.ibex.social/api/tts_proxy/bqcTU3KMhMTefYVgKdf5dg.flac"
+[13:20:09.374][D][voice_assistant:791]: State changed from AWAITING_RESPONSE to STREAMING_RESPONSE
+[13:20:09.375][D][voice_assistant:804]: Desired state set to STREAMING_RESPONSE
+[13:20:09.376][D][voice_assistant:1005]: Event Type: 2
+[13:20:09.376][D][voice_assistant:1162]: Assist Pipeline ended
+[13:20:11.415][D][esp-idf:000][md_reader]: D (70035) micro_decoder.http_client: Connected: status=200 content-type='audio/flac'
+[13:20:11.417][D][esp-idf:000][md_reader]: I (70036) micro_decoder.audio_reader: Streaming https://habitat.ibex.social/api/tts_proxy/bqcTU3KMhMTefYVgKdf5dg.flac (FLAC)
+[13:20:11.435][D][speaker_source_media_player:304]: State changed to ANNOUNCING
+[13:20:11.437][D][esp-idf:000][md_reader]: D (70057) micro_decoder.audio_reader: HTTP read complete
+[13:20:11.439][D][esp-idf:000][md_reader]: D (70060) micro_decoder.decoder_source: Reader finished
+[13:20:11.470][D][ring_buffer:041]: Created ring buffer with size 9600
+[13:20:11.487][D][speaker_mixer:369]: Starting
+[13:20:11.540][D][i2s_audio.speaker:095]: Starting
+[13:20:11.541][D][ring_buffer:041][speaker_task]: Created ring buffer with size 38400
+[13:20:11.948][I][safe_mode:150]: Boot seems successful; resetting boot loop counter
+[13:20:12.478][D][micro_wake_word:060][mww]: Probed tensor arena size: 18256 bytes
+[13:20:12.642][D][esp-idf:000][md_decoder]: D (71263) micro_decoder.decoder_source: Decode finished
+[13:20:12.661][D][speaker_source_media_player:304]: State changed to IDLE
+[13:20:12.678][D][voice_assistant:622]: Announcement finished playing
+[13:20:12.679][D][voice_assistant:791]: State changed from STREAMING_RESPONSE to RESPONSE_FINISHED
+[13:20:12.680][D][voice_assistant:804]: Desired state set to RESPONSE_FINISHED
+[13:20:12.699][D][voice_assistant:791]: State changed from RESPONSE_FINISHED to IDLE
+[13:20:12.699][D][voice_assistant:804]: Desired state set to IDLE
+[13:20:13.150][D][speaker_mixer:387]: Stopped
+[13:20:15.174][D][preferences:255]: Writing 1 items: 0 cached, 1 written, 0 failed
+[13:20:20.999][D][micro_wake_word:503]: Detected 'Okay Nabu' with sliding average probability is 0.64 and max probability is 0.93
+[13:20:21.000][D][voice_assistant:791]: State changed from IDLE to START_MICROPHONE
+[13:20:21.001][D][voice_assistant:804]: Desired state set to START_PIPELINE
+[13:20:21.039][D][voice_assistant:407]: Starting Microphone
+[13:20:21.040][D][voice_assistant:791]: State changed from START_MICROPHONE to STARTING_MICROPHONE
+[13:20:21.057][D][voice_assistant:791]: State changed from STARTING_MICROPHONE to START_PIPELINE
+[13:20:21.074][D][voice_assistant:435]: Requesting start
+[13:20:21.076][D][voice_assistant:470]: Sending 48000/48000 bytes of wake word audio for okay_nabu
+[13:20:21.077][D][voice_assistant:498]: Streaming microphone
+[13:20:21.078][D][voice_assistant:791]: State changed from START_PIPELINE to STREAMING_MICROPHONE
+[13:20:21.079][D][voice_assistant:804]: Desired state set to STREAMING_MICROPHONE
+[13:20:21.146][W][component:446]: voice_assistant took a long time for an operation (62 ms), max is 50 ms
+[13:20:21.148][D][voice_assistant:1005]: Event Type: 1
+[13:20:21.148][D][voice_assistant:1008]: Assist Pipeline running
+[13:20:23.108][D][voice_assistant:1005]: Event Type: 10
+[13:20:23.109][D][voice_assistant:1022]: Wake word detected
+[13:20:23.111][D][voice_assistant:1005]: Event Type: 3
+[13:20:23.111][D][voice_assistant:1041]: STT started
+[13:20:24.448][D][voice_assistant:1005]: Event Type: 11
+[13:20:24.448][D][voice_assistant:1232]: Starting STT by VAD
+[13:20:24.927][D][voice_assistant:1005]: Event Type: 12
+[13:20:24.928][D][voice_assistant:1236]: STT by VAD end
+[13:20:24.929][D][voice_assistant:791]: State changed from STREAMING_MICROPHONE to STOP_MICROPHONE
+[13:20:24.931][D][voice_assistant:804]: Desired state set to AWAITING_RESPONSE
+[13:20:24.932][D][voice_assistant:1005]: Event Type: 4
+[13:20:24.933][D][voice_assistant:1063]: Speech recognised as: " turn off the Dukes Summit ceiling light."
+[13:20:24.935][D][voice_assistant:1005]: Event Type: 5
+[13:20:24.935][D][voice_assistant:1068]: Intent started
+[13:20:24.937][D][voice_assistant:791]: State changed from STOP_MICROPHONE to AWAITING_RESPONSE
+[13:20:25.446][D][voice_assistant:1005]: Event Type: 6
+[13:20:25.448][D][voice_assistant:1005]: Event Type: 7
+[13:20:25.449][D][voice_assistant:1121]: Response: "Sorry, I am not aware of any device called Dukes Summit ceiling"
+[13:20:25.451][D][voice_assistant:1005]: Event Type: 8
+[13:20:25.452][D][voice_assistant:1143]: Response URL: "https://habitat.ibex.social/api/tts_proxy/8UlshTqgB8iyZc89kODZ5Q.flac"
+[13:20:25.453][D][voice_assistant:791]: State changed from AWAITING_RESPONSE to STREAMING_RESPONSE
+[13:20:25.454][D][voice_assistant:804]: Desired state set to STREAMING_RESPONSE
+[13:20:25.455][D][voice_assistant:1005]: Event Type: 2
+[13:20:25.455][D][voice_assistant:1162]: Assist Pipeline ended
+[13:20:25.511][D][debug:067]: Free Heap Size: 76372 bytes
+[13:20:25.512][W][component:290]: debug set Warning flag: unspecified
+[13:20:26.513][W][component:325]: debug cleared Warning flag
+[13:20:27.497][D][esp-idf:000][md_reader]: D (86117) micro_decoder.http_client: Connected: status=200 content-type='audio/flac'
+[13:20:27.499][D][esp-idf:000][md_reader]: I (86118) micro_decoder.audio_reader: Streaming https://habitat.ibex.social/api/tts_proxy/8UlshTqgB8iyZc89kODZ5Q.flac (FLAC)
+[13:20:27.502][D][speaker_source_media_player:304]: State changed to ANNOUNCING
+[13:20:27.505][D][ring_buffer:041]: Created ring buffer with size 9600
+[13:20:27.523][D][speaker_mixer:369]: Starting
+[13:20:27.575][D][esp-idf:000][md_reader]: D (86195) micro_decoder.audio_reader: HTTP read complete
+[13:20:27.580][D][esp-idf:000][md_reader]: D (86201) micro_decoder.decoder_source: Reader finished
+[13:20:30.742][D][esp-idf:000][md_decoder]: D (89363) micro_decoder.decoder_source: Decode finished
+[13:20:30.743][D][speaker_source_media_player:304]: State changed to IDLE
+[13:20:30.744][D][voice_assistant:622]: Announcement finished playing
+[13:20:30.745][D][voice_assistant:791]: State changed from STREAMING_RESPONSE to RESPONSE_FINISHED
+[13:20:30.746][D][voice_assistant:804]: Desired state set to RESPONSE_FINISHED
+[13:20:30.764][D][voice_assistant:791]: State changed from RESPONSE_FINISHED to IDLE
+[13:20:30.764][D][voice_assistant:804]: Desired state set to IDLE
+[13:20:31.230][D][speaker_mixer:387]: Stopped
+[13:20:36.662][D][micro_wake_word:503]: Detected 'Okay Nabu' with sliding average probability is 0.68 and max probability is 0.98
+[13:20:36.663][D][voice_assistant:791]: State changed from IDLE to START_MICROPHONE
+[13:20:36.664][D][voice_assistant:804]: Desired state set to START_PIPELINE
+[13:20:36.702][D][voice_assistant:407]: Starting Microphone
+[13:20:36.703][D][voice_assistant:791]: State changed from START_MICROPHONE to STARTING_MICROPHONE
+[13:20:36.720][D][voice_assistant:791]: State changed from STARTING_MICROPHONE to START_PIPELINE
+[13:20:36.738][D][voice_assistant:435]: Requesting start
+[13:20:36.739][D][voice_assistant:470]: Sending 48000/48000 bytes of wake word audio for okay_nabu
+[13:20:36.740][D][voice_assistant:498]: Streaming microphone
+[13:20:36.742][D][voice_assistant:791]: State changed from START_PIPELINE to STREAMING_MICROPHONE
+[13:20:36.742][D][voice_assistant:804]: Desired state set to STREAMING_MICROPHONE
+[13:20:36.818][D][voice_assistant:1005]: Event Type: 1
+[13:20:36.818][D][voice_assistant:1008]: Assist Pipeline running
+[13:20:38.783][D][voice_assistant:1005]: Event Type: 10
+[13:20:38.784][D][voice_assistant:1022]: Wake word detected
+[13:20:38.785][D][voice_assistant:1005]: Event Type: 3
+[13:20:38.786][D][voice_assistant:1041]: STT started
+[13:20:39.688][D][voice_assistant:1005]: Event Type: 11
+[13:20:39.688][D][voice_assistant:1232]: Starting STT by VAD
+[13:20:41.429][D][voice_assistant:1005]: Event Type: 12
+[13:20:41.430][D][voice_assistant:1236]: STT by VAD end
+[13:20:41.431][D][voice_assistant:791]: State changed from STREAMING_MICROPHONE to STOP_MICROPHONE
+[13:20:41.432][D][voice_assistant:804]: Desired state set to AWAITING_RESPONSE
+[13:20:41.433][D][voice_assistant:1005]: Event Type: 4
+[13:20:41.434][D][voice_assistant:1063]: Speech recognised as: " turn off the Goat Summit ceiling light."
+[13:20:41.435][D][voice_assistant:1005]: Event Type: 5
+[13:20:41.436][D][voice_assistant:1068]: Intent started
+[13:20:41.438][D][voice_assistant:791]: State changed from STOP_MICROPHONE to AWAITING_RESPONSE
+[13:20:41.828][D][voice_assistant:1005]: Event Type: 6
+[13:20:41.830][D][voice_assistant:1005]: Event Type: 7
+[13:20:41.830][D][voice_assistant:1121]: Response: "Turned off the lights"
+[13:20:41.831][D][voice_assistant:1005]: Event Type: 8
+[13:20:41.832][D][voice_assistant:1143]: Response URL: "https://habitat.ibex.social/api/tts_proxy/pGbNwt5u2RzT1MxMqnfmhw.flac"
+[13:20:41.834][D][voice_assistant:791]: State changed from AWAITING_RESPONSE to STREAMING_RESPONSE
+[13:20:41.834][D][voice_assistant:804]: Desired state set to STREAMING_RESPONSE
+[13:20:41.835][D][voice_assistant:1005]: Event Type: 2
+[13:20:41.836][D][voice_assistant:1162]: Assist Pipeline ended
+[13:20:44.200][D][esp-idf:000][md_reader]: D (102820) micro_decoder.http_client: Connected: status=200 content-type='audio/flac'
+[13:20:44.203][D][esp-idf:000][md_reader]: I (102823) micro_decoder.audio_reader: Streaming https://habitat.ibex.social/api/tts_proxy/pGbNwt5u2RzT1MxMqnfmhw.flac (FLAC)
+[13:20:44.217][D][esp-idf:000][md_reader]: D (102837) micro_decoder.audio_reader: HTTP read complete
+[13:20:44.221][D][speaker_source_media_player:304]: State changed to ANNOUNCING
+[13:20:44.222][D][esp-idf:000][md_reader]: D (102842) micro_decoder.decoder_source: Reader finished
+[13:20:44.257][D][ring_buffer:041]: Created ring buffer with size 9600
+[13:20:44.276][D][speaker_mixer:369]: Starting
+[13:20:45.691][D][esp-idf:000][md_decoder]: D (104312) micro_decoder.decoder_source: Decode finished
+[13:20:45.692][D][speaker_source_media_player:304]: State changed to IDLE
+[13:20:45.710][D][voice_assistant:622]: Announcement finished playing
+[13:20:45.710][D][voice_assistant:791]: State changed from STREAMING_RESPONSE to RESPONSE_FINISHED
+[13:20:45.711][D][voice_assistant:804]: Desired state set to RESPONSE_FINISHED
+[13:20:45.730][D][voice_assistant:791]: State changed from RESPONSE_FINISHED to IDLE
+[13:20:45.731][D][voice_assistant:804]: Desired state set to IDLE
+[13:20:46.215][D][speaker_mixer:387]: Stopped
+[13:21:26.246][D][micro_wake_word:503]: Detected 'Okay Nabu' with sliding average probability is 0.65 and max probability is 1.00
+[13:21:26.247][D][voice_assistant:791]: State changed from IDLE to START_MICROPHONE
+[13:21:26.248][D][voice_assistant:804]: Desired state set to START_PIPELINE
+[13:21:26.286][D][voice_assistant:407]: Starting Microphone
+[13:21:26.287][D][voice_assistant:791]: State changed from START_MICROPHONE to STARTING_MICROPHONE
+[13:21:26.304][D][voice_assistant:791]: State changed from STARTING_MICROPHONE to START_PIPELINE
+[13:21:26.321][D][voice_assistant:435]: Requesting start
+[13:21:26.322][D][voice_assistant:470]: Sending 48000/48000 bytes of wake word audio for okay_nabu
+[13:21:26.324][D][voice_assistant:498]: Streaming microphone
+[13:21:26.325][D][voice_assistant:791]: State changed from START_PIPELINE to STREAMING_MICROPHONE
+[13:21:26.326][D][voice_assistant:804]: Desired state set to STREAMING_MICROPHONE
+[13:21:26.393][D][voice_assistant:1005]: Event Type: 1
+[13:21:26.394][D][voice_assistant:1008]: Assist Pipeline running
+[13:21:28.240][D][voice_assistant:1005]: Event Type: 10
+[13:21:28.241][D][voice_assistant:1022]: Wake word detected
+[13:21:28.242][D][voice_assistant:1005]: Event Type: 3
+[13:21:28.243][D][voice_assistant:1041]: STT started
+[13:21:29.164][D][voice_assistant:1005]: Event Type: 11
+[13:21:29.165][D][voice_assistant:1232]: Starting STT by VAD
+[13:21:30.960][D][voice_assistant:1005]: Event Type: 12
+[13:21:30.960][D][voice_assistant:1236]: STT by VAD end
+[13:21:30.961][D][voice_assistant:791]: State changed from STREAMING_MICROPHONE to STOP_MICROPHONE
+[13:21:30.962][D][voice_assistant:804]: Desired state set to AWAITING_RESPONSE
+[13:21:30.964][D][voice_assistant:1005]: Event Type: 4
+[13:21:30.965][D][voice_assistant:1063]: Speech recognised as: " turn off the goat summit light."
+[13:21:30.967][D][voice_assistant:1005]: Event Type: 5
+[13:21:30.967][D][voice_assistant:1068]: Intent started
+[13:21:30.969][D][voice_assistant:791]: State changed from STOP_MICROPHONE to AWAITING_RESPONSE
+[13:21:31.122][D][voice_assistant:1005]: Event Type: 6
+[13:21:31.123][D][voice_assistant:1005]: Event Type: 7
+[13:21:31.124][D][voice_assistant:1121]: Response: "Turned off the light"
+[13:21:31.125][D][voice_assistant:1005]: Event Type: 8
+[13:21:31.127][D][voice_assistant:1143]: Response URL: "https://habitat.ibex.social/api/tts_proxy/vxP3aOnu0hlIcikQ5HkXoA.flac"
+[13:21:31.128][D][voice_assistant:791]: State changed from AWAITING_RESPONSE to STREAMING_RESPONSE
+[13:21:31.129][D][voice_assistant:804]: Desired state set to STREAMING_RESPONSE
+[13:21:31.130][D][voice_assistant:1005]: Event Type: 2
+[13:21:31.130][D][voice_assistant:1162]: Assist Pipeline ended
+[13:21:33.133][D][esp-idf:000][md_reader]: D (151753) micro_decoder.http_client: Connected: status=200 content-type='audio/flac'
+[13:21:33.135][D][esp-idf:000][md_reader]: I (151754) micro_decoder.audio_reader: Streaming https://habitat.ibex.social/api/tts_proxy/vxP3aOnu0hlIcikQ5HkXoA.flac (FLAC)
+[13:21:33.141][D][speaker_source_media_player:304]: State changed to ANNOUNCING
+[13:21:33.143][D][ring_buffer:041]: Created ring buffer with size 9600
+[13:21:33.162][D][speaker_mixer:369]: Starting
+[13:21:33.165][D][esp-idf:000][md_reader]: D (151785) micro_decoder.audio_reader: HTTP read complete
+[13:21:33.169][D][esp-idf:000][md_reader]: D (151788) micro_decoder.decoder_source: Reader finished
+[13:21:34.032][D][esp-idf:000][md_decoder]: D (152652) micro_decoder.decoder_source: Decode finished
+[13:21:34.033][D][speaker_source_media_player:304]: State changed to IDLE
+[13:21:34.034][D][voice_assistant:622]: Announcement finished playing
+[13:21:34.035][D][voice_assistant:791]: State changed from STREAMING_RESPONSE to RESPONSE_FINISHED
+[13:21:34.035][D][voice_assistant:804]: Desired state set to RESPONSE_FINISHED
+[13:21:34.054][D][voice_assistant:791]: State changed from RESPONSE_FINISHED to IDLE
+[13:21:34.055][D][voice_assistant:804]: Desired state set to IDLE
+[13:21:34.538][D][speaker_mixer:387]: Stopped
+[13:21:40.678][D][micro_wake_word:503]: Detected 'Okay Nabu' with sliding average probability is 0.63 and max probability is 1.00
+[13:21:40.679][D][voice_assistant:791]: State changed from IDLE to START_MICROPHONE
+[13:21:40.679][D][voice_assistant:804]: Desired state set to START_PIPELINE
+[13:21:40.718][D][voice_assistant:407]: Starting Microphone
+[13:21:40.719][D][voice_assistant:791]: State changed from START_MICROPHONE to STARTING_MICROPHONE
+[13:21:40.736][D][voice_assistant:791]: State changed from STARTING_MICROPHONE to START_PIPELINE
+[13:21:40.754][D][voice_assistant:435]: Requesting start
+[13:21:40.755][D][voice_assistant:470]: Sending 48000/48000 bytes of wake word audio for okay_nabu
+[13:21:40.757][D][voice_assistant:498]: Streaming microphone
+[13:21:40.758][D][voice_assistant:791]: State changed from START_PIPELINE to STREAMING_MICROPHONE
+[13:21:40.759][D][voice_assistant:804]: Desired state set to STREAMING_MICROPHONE
+[13:21:40.840][D][voice_assistant:1005]: Event Type: 1
+[13:21:40.841][D][voice_assistant:1008]: Assist Pipeline running
+[13:21:42.852][D][voice_assistant:1005]: Event Type: 10
+[13:21:42.853][D][voice_assistant:1022]: Wake word detected
+[13:21:42.854][D][voice_assistant:1005]: Event Type: 3
+[13:21:42.854][D][voice_assistant:1041]: STT started
+[13:21:44.342][D][voice_assistant:1005]: Event Type: 11
+[13:21:44.343][D][voice_assistant:1232]: Starting STT by VAD
+[13:21:45.273][D][voice_assistant:1005]: Event Type: 12
+[13:21:45.273][D][voice_assistant:1236]: STT by VAD end
+[13:21:45.274][D][voice_assistant:791]: State changed from STREAMING_MICROPHONE to STOP_MICROPHONE
+[13:21:45.275][D][voice_assistant:804]: Desired state set to AWAITING_RESPONSE
+[13:21:45.276][D][voice_assistant:1005]: Event Type: 4
+[13:21:45.277][D][voice_assistant:1063]: Speech recognised as: " Turn on a goat summit light"
+[13:21:45.278][D][voice_assistant:1005]: Event Type: 5
+[13:21:45.278][D][voice_assistant:1068]: Intent started
+[13:21:45.280][D][voice_assistant:791]: State changed from STOP_MICROPHONE to AWAITING_RESPONSE
+[13:21:45.626][D][voice_assistant:1005]: Event Type: 6
+[13:21:45.627][D][voice_assistant:1005]: Event Type: 7
+[13:21:45.628][D][voice_assistant:1121]: Response: "Turned on the light"
+[13:21:45.629][D][voice_assistant:1005]: Event Type: 8
+[13:21:45.631][D][voice_assistant:1143]: Response URL: "https://habitat.ibex.social/api/tts_proxy/DoC__X_D8lWd0a0VdhrNeA.flac"
+[13:21:45.632][D][voice_assistant:791]: State changed from AWAITING_RESPONSE to STREAMING_RESPONSE
+[13:21:45.633][D][voice_assistant:804]: Desired state set to STREAMING_RESPONSE
+[13:21:45.634][D][voice_assistant:1005]: Event Type: 2
+[13:21:45.635][D][voice_assistant:1162]: Assist Pipeline ended
+[13:21:47.648][D][esp-idf:000][md_reader]: D (166267) micro_decoder.http_client: Connected: status=200 content-type='audio/flac'
+[13:21:47.650][D][esp-idf:000][md_reader]: I (166268) micro_decoder.audio_reader: Streaming https://habitat.ibex.social/api/tts_proxy/DoC__X_D8lWd0a0VdhrNeA.flac (FLAC)
+[13:21:47.655][D][speaker_source_media_player:304]: State changed to ANNOUNCING
+[13:21:47.656][D][ring_buffer:041]: Created ring buffer with size 9600
+[13:21:47.667][D][speaker_mixer:369]: Starting
+[13:21:47.668][D][esp-idf:000][md_reader]: D (166287) micro_decoder.audio_reader: HTTP read complete
+[13:21:47.674][D][esp-idf:000][md_reader]: D (166294) micro_decoder.decoder_source: Reader finished
+[13:21:48.492][D][esp-idf:000][md_decoder]: D (167112) micro_decoder.decoder_source: Decode finished
+[13:21:48.493][D][speaker_source_media_player:304]: State changed to IDLE
+[13:21:48.493][D][voice_assistant:622]: Announcement finished playing
+[13:21:48.494][D][voice_assistant:791]: State changed from STREAMING_RESPONSE to RESPONSE_FINISHED
+[13:21:48.495][D][voice_assistant:804]: Desired state set to RESPONSE_FINISHED
+[13:21:48.514][D][voice_assistant:791]: State changed from RESPONSE_FINISHED to IDLE
+[13:21:48.515][D][voice_assistant:804]: Desired state set to IDLE
+[13:21:48.999][D][speaker_mixer:387]: Stopped
+[13:21:58.085][D][micro_wake_word:503]: Detected 'Okay Nabu' with sliding average probability is 0.59 and max probability is 0.99
+[13:21:58.086][D][voice_assistant:791]: State changed from IDLE to START_MICROPHONE
+[13:21:58.087][D][voice_assistant:804]: Desired state set to START_PIPELINE
+[13:21:58.125][D][voice_assistant:407]: Starting Microphone
+[13:21:58.126][D][voice_assistant:791]: State changed from START_MICROPHONE to STARTING_MICROPHONE
+[13:21:58.143][D][voice_assistant:791]: State changed from STARTING_MICROPHONE to START_PIPELINE
+[13:21:58.160][D][voice_assistant:435]: Requesting start
+[13:21:58.161][D][voice_assistant:470]: Sending 48000/48000 bytes of wake word audio for okay_nabu
+[13:21:58.163][D][voice_assistant:498]: Streaming microphone
+[13:21:58.164][D][voice_assistant:791]: State changed from START_PIPELINE to STREAMING_MICROPHONE
+[13:21:58.165][D][voice_assistant:804]: Desired state set to STREAMING_MICROPHONE
+[13:21:58.235][D][voice_assistant:1005]: Event Type: 1
+[13:21:58.236][D][voice_assistant:1008]: Assist Pipeline running
+[13:21:59.986][D][voice_assistant:1005]: Event Type: 10
+[13:21:59.987][D][voice_assistant:1022]: Wake word detected
+[13:21:59.991][D][voice_assistant:1005]: Event Type: 3
+[13:21:59.992][D][voice_assistant:1041]: STT started
+[13:22:00.886][D][voice_assistant:1005]: Event Type: 11
+[13:22:00.887][D][voice_assistant:1232]: Starting STT by VAD
+[13:22:01.416][D][voice_assistant:1005]: Event Type: 12
+[13:22:01.416][D][voice_assistant:1236]: STT by VAD end
+[13:22:01.417][D][voice_assistant:791]: State changed from STREAMING_MICROPHONE to STOP_MICROPHONE
+[13:22:01.418][D][voice_assistant:804]: Desired state set to AWAITING_RESPONSE
+[13:22:01.419][D][voice_assistant:1005]: Event Type: 4
+[13:22:01.420][D][voice_assistant:1063]: Speech recognised as: " What time is it?"
+[13:22:01.421][D][voice_assistant:1005]: Event Type: 5
+[13:22:01.421][D][voice_assistant:1068]: Intent started
+[13:22:01.423][D][voice_assistant:791]: State changed from STOP_MICROPHONE to AWAITING_RESPONSE
+[13:22:01.430][D][voice_assistant:1005]: Event Type: 6
+[13:22:01.431][D][voice_assistant:1005]: Event Type: 7
+[13:22:01.432][D][voice_assistant:1121]: Response: "1:22 PM"
+[13:22:01.435][D][voice_assistant:1005]: Event Type: 8
+[13:22:01.436][D][voice_assistant:1143]: Response URL: "https://habitat.ibex.social/api/tts_proxy/FvolmJzc9xRPpZJI7-0e9w.flac"
+[13:22:01.437][D][voice_assistant:791]: State changed from AWAITING_RESPONSE to STREAMING_RESPONSE
+[13:22:01.438][D][voice_assistant:804]: Desired state set to STREAMING_RESPONSE
+[13:22:01.439][D][voice_assistant:1005]: Event Type: 2
+[13:22:01.440][D][voice_assistant:1162]: Assist Pipeline ended
+[13:22:03.469][D][esp-idf:000][md_reader]: D (182088) micro_decoder.http_client: Connected: status=200 content-type='audio/flac'
+[13:22:03.471][D][esp-idf:000][md_reader]: I (182089) micro_decoder.audio_reader: Streaming https://habitat.ibex.social/api/tts_proxy/FvolmJzc9xRPpZJI7-0e9w.flac (FLAC)
+[13:22:03.506][D][speaker_source_media_player:304]: State changed to ANNOUNCING
+[13:22:03.511][D][esp-idf:000][md_reader]: D (182130) micro_decoder.audio_reader: HTTP read complete
+[13:22:03.515][D][esp-idf:000][md_reader]: D (182135) micro_decoder.decoder_source: Reader finished
+[13:22:03.589][D][ring_buffer:041]: Created ring buffer with size 9600
+[13:22:03.591][D][speaker_mixer:369]: Starting
+[13:22:04.620][D][esp-idf:000][md_decoder]: D (183241) micro_decoder.decoder_source: Decode finished
+[13:22:04.621][D][speaker_source_media_player:304]: State changed to IDLE
+[13:22:04.638][D][voice_assistant:622]: Announcement finished playing
+[13:22:04.639][D][voice_assistant:791]: State changed from STREAMING_RESPONSE to RESPONSE_FINISHED
+[13:22:04.640][D][voice_assistant:804]: Desired state set to RESPONSE_FINISHED
+[13:22:04.659][D][voice_assistant:791]: State changed from RESPONSE_FINISHED to IDLE
+[13:22:04.660][D][voice_assistant:804]: Desired state set to IDLE
+[13:22:05.143][D][speaker_mixer:387]: Stopped
+[13:24:20.828][D][wifi:2807]: Roam check skipped, signal good (-36 dBm, attempt 1/3)
+[13:25:00.358][D][micro_wake_word:503]: Detected 'Okay Nabu' with sliding average probability is 0.51 and max probability is 0.95
+[13:25:00.359][D][voice_assistant:791]: State changed from IDLE to START_MICROPHONE
+[13:25:00.360][D][voice_assistant:804]: Desired state set to START_PIPELINE
+[13:25:00.399][D][voice_assistant:407]: Starting Microphone
+[13:25:00.399][D][voice_assistant:791]: State changed from START_MICROPHONE to STARTING_MICROPHONE
+[13:25:00.417][D][voice_assistant:791]: State changed from STARTING_MICROPHONE to START_PIPELINE
+[13:25:00.434][D][voice_assistant:435]: Requesting start
+[13:25:00.435][D][voice_assistant:470]: Sending 48000/48000 bytes of wake word audio for okay_nabu
+[13:25:00.437][D][voice_assistant:498]: Streaming microphone
+[13:25:00.438][D][voice_assistant:791]: State changed from START_PIPELINE to STREAMING_MICROPHONE
+[13:25:00.439][D][voice_assistant:804]: Desired state set to STREAMING_MICROPHONE
+[13:25:00.520][D][voice_assistant:1005]: Event Type: 1
+[13:25:00.521][D][voice_assistant:1008]: Assist Pipeline running
+[13:25:02.395][D][voice_assistant:1005]: Event Type: 10
+[13:25:02.396][D][voice_assistant:1022]: Wake word detected
+[13:25:02.399][D][voice_assistant:1005]: Event Type: 3
+[13:25:02.400][D][voice_assistant:1041]: STT started
+[13:25:03.243][D][voice_assistant:1005]: Event Type: 11
+[13:25:03.243][D][voice_assistant:1232]: Starting STT by VAD
+[13:25:04.002][D][voice_assistant:1005]: Event Type: 12
+[13:25:04.003][D][voice_assistant:1236]: STT by VAD end
+[13:25:04.004][D][voice_assistant:791]: State changed from STREAMING_MICROPHONE to STOP_MICROPHONE
+[13:25:04.005][D][voice_assistant:804]: Desired state set to AWAITING_RESPONSE
+[13:25:04.006][D][voice_assistant:1005]: Event Type: 4
+[13:25:04.007][D][voice_assistant:1063]: Speech recognised as: " Turn on the master bathroom lights."
+[13:25:04.008][D][voice_assistant:1005]: Event Type: 5
+[13:25:04.008][D][voice_assistant:1068]: Intent started
+[13:25:04.010][D][voice_assistant:791]: State changed from STOP_MICROPHONE to AWAITING_RESPONSE
+[13:25:04.386][D][voice_assistant:1005]: Event Type: 6
+[13:25:04.388][D][voice_assistant:1005]: Event Type: 7
+[13:25:04.389][D][voice_assistant:1121]: Response: "Turned on the lights"
+[13:25:04.390][D][voice_assistant:1005]: Event Type: 8
+[13:25:04.391][D][voice_assistant:1143]: Response URL: "https://habitat.ibex.social/api/tts_proxy/vVqIlLxcWSCd_RuR9mzP1g.flac"
+[13:25:04.392][D][voice_assistant:791]: State changed from AWAITING_RESPONSE to STREAMING_RESPONSE
+[13:25:04.393][D][voice_assistant:804]: Desired state set to STREAMING_RESPONSE
+[13:25:04.394][D][voice_assistant:1005]: Event Type: 2
+[13:25:04.395][D][voice_assistant:1162]: Assist Pipeline ended
+[13:25:06.555][D][esp-idf:000][md_reader]: D (365171) micro_decoder.http_client: Connected: status=200 content-type='audio/flac'
+[13:25:06.557][D][esp-idf:000][md_reader]: I (365172) micro_decoder.audio_reader: Streaming https://habitat.ibex.social/api/tts_proxy/vVqIlLxcWSCd_RuR9mzP1g.flac (FLAC)
+[13:25:06.560][D][speaker_source_media_player:304]: State changed to ANNOUNCING
+[13:25:06.562][D][ring_buffer:041]: Created ring buffer with size 9600
+[13:25:06.578][D][speaker_mixer:369]: Starting
+[13:25:06.579][D][esp-idf:000][md_reader]: D (365194) micro_decoder.audio_reader: HTTP read complete
+[13:25:06.582][D][esp-idf:000][md_reader]: D (365198) micro_decoder.decoder_source: Reader finished
+[13:25:07.502][D][esp-idf:000][md_decoder]: D (366118) micro_decoder.decoder_source: Decode finished
+[13:25:07.503][D][speaker_source_media_player:304]: State changed to IDLE
+[13:25:07.504][D][voice_assistant:622]: Announcement finished playing
+[13:25:07.505][D][voice_assistant:791]: State changed from STREAMING_RESPONSE to RESPONSE_FINISHED
+[13:25:07.506][D][voice_assistant:804]: Desired state set to RESPONSE_FINISHED
+[13:25:07.524][D][voice_assistant:791]: State changed from RESPONSE_FINISHED to IDLE
+[13:25:07.525][D][voice_assistant:804]: Desired state set to IDLE
+[13:25:07.976][D][speaker_mixer:387]: Stopped
+[13:27:24.072][D][esp-idf:000]: D (502683) sendspin.client: Group update - state: stopped, id: SGCEkRsWv5AV-gAFqvX0dtF_biPueO1I776tST-eqFw, name: Kitchen (AirPlay)
+[13:27:24.186][D][esp-idf:000][SsProto]: D (502797) sendspin.client: server/activate received (activities_count=1)
+[13:27:24.187][D][esp-idf:000][SsProto]: D (502798) sendspin.client: Last played server is now Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E
+[13:27:24.190][D][esp-idf:000]: D (502802) sendspin.client: Persisted last played server: Cd0CCtISBxt97HlGPqBkJSrKWy6COv92JcI9jBbhk1E
+[13:27:24.207][D][sendspin.media_player:069]: State changed to PLAYING
+[13:27:24.209][D][esp-idf:000]: D (502821) sendspin.client: Group update - state: playing, id: SGCEkRsWv5AV-gAFqvX0dtF_biPueO1I776tST-eqFw, name: Kitchen (AirPlay)
+[13:27:25.316][D][esp-idf:000][SsProto]: D (503928) sendspin.client: Stream Started
+[13:27:25.334][D][sendspin.media_source:076]: sendspin_id: current
+[13:27:25.335][D][speaker_source_media_player:304]: State changed to PLAYING
+[13:27:25.336][D][esp-idf:000][SsSync]: I (503946) sendspin.sync_task: Processed new codec header: flac, 48000 Hz, 2 ch, 16-bit
+[13:27:25.394][D][ring_buffer:041]: Created ring buffer with size 19200
+[13:27:25.412][D][speaker_mixer:369]: Starting
+[13:28:15.186][D][preferences:255]: Writing 2 items: 0 cached, 2 written, 0 failed
+[13:29:15.186][D][preferences:255]: Writing 1 items: 0 cached, 1 written, 0 failed
+[13:30:00.445][D][voice_assistant:270]: reset conversation ID
+[13:31:43.839][D][esp-idf:000][SsProto]: D (762443) sendspin.client: Stream ended - player:1 artwork:0 visualizer:0
+[13:31:43.840][D][esp-idf:000][SsProto]: D (762444) sendspin.client: server/activate received (activities_count=0)
+[13:31:43.841][D][sendspin.media_player:069]: State changed to IDLE
+[13:31:43.843][D][esp-idf:000]: D (762449) sendspin.client: Group update - state: stopped, id: DsywBN0zj4HpKgIQN-RyUoL7x0UwvSHWyzK8V75ogGg, name: Home Assistant Voice 09ac22
+[13:31:43.862][D][wifi:2807]: Roam check skipped, signal good (-36 dBm, attempt 2/3)
+[13:31:43.863][D][speaker_source_media_player:304]: State changed to IDLE
+[13:31:44.329][D][speaker_mixer:387]: Stopped
+[13:36:43.870][D][wifi:2807]: Roam check skipped, signal good (-38 dBm, attempt 3/3)
+[13:37:48.650] === burn-in capture stopped ===
