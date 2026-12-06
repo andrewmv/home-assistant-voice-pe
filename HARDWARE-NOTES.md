@@ -99,13 +99,18 @@ A heavily instrumented config from the investigation is kept locally at
 
 ## Out-of-tree patches
 
-The build additionally carries two ESPHome patches applied directly in the venv's
-`site-packages`. Neither is related to the PSRAM fault; both work around genuine upstream
-bugs and will be lost if the venv is rebuilt:
+The build carries ESPHome patches applied directly in the venv's `site-packages`
+(currently `~/esphome-env/esphome-2026.11.2`, required since upstream `26.11.0` raised
+`min_version` to 2026.9.0). None are related to the PSRAM fault; they work around genuine
+upstream bugs and will be lost if the venv is rebuilt. Check each one again whenever you
+move to a new ESPHome version:
 
-- `components/mdns/__init__.py` — `ref="1.11.0"` → `"1.11.3"`. ESPHome hardcodes this
-  version, invisible to `esphome clean`. 1.11.1 fixed an out-of-bounds read parsing mDNS
-  A-records, which produced its own reproducible crash here.
-- `components/micro_wake_word/streaming_model.cpp` — reset `interpreter_` on a failed
+- `components/micro_wake_word/streaming_model.cpp` — **still needed as of 2026.11.2.**
+  Reset `interpreter_`, the tensor arena and the variable allocator on a failed
   `AllocateTensors()`/validation in `load_model_()`, so a retry is a clean attempt rather
-  than silently marking a half-built interpreter as loaded (esphome/esphome#17750).
+  than silently marking a half-built interpreter as loaded (esphome/esphome#17750, closed
+  upstream but this path is unfixed). Stock file saved alongside as `.orig`.
+- `components/mdns/__init__.py` — *no longer needed.* Under 2026.6.x this was patched from
+  `ref="1.11.0"` to `"1.11.3"` to pick up the 1.11.1 fix for an out-of-bounds read parsing
+  mDNS A-records. 2026.11.2 ships `1.15.0`. Note ESPHome hardcodes this version, which
+  `esphome clean` does not show.
