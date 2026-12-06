@@ -1872,7 +1872,10 @@ voice_assistant:
   micro_wake_word: mww
   wake_word_audio:
     buffer_duration: 1500ms
-    timeout: 2s
+    # Upstream uses 2s. Home Assistant's verdict for the "Homelab GPU" pipeline lands at ~1.98s,
+    # so most runs timed out. The mic is already streaming while it waits, so a longer timeout
+    # costs nothing when the verdict arrives; it only delays giving up when HA never answers.
+    timeout: 5s
   use_wake_word: false
   noise_suppression_level: 0
   auto_gain: 0 dbfs
