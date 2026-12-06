@@ -97,20 +97,25 @@ Two things cost time and are worth knowing:
 A heavily instrumented config from the investigation is kept locally at
 `home-assistant-voice.yaml.diagnostics-backup` (gitignored).
 
-## Out-of-tree patches
+## Other local patches
 
-The build carries ESPHome patches applied directly in the venv's `site-packages`
-(currently `~/esphome-env/esphome-2026.11.2`, required since upstream `26.11.0` raised
-`min_version` to 2026.9.0). None are related to the PSRAM fault; they work around genuine
-upstream bugs and will be lost if the venv is rebuilt. Check each one again whenever you
-move to a new ESPHome version:
+Neither of these is related to the PSRAM fault; both work around genuine upstream bugs.
+Builds use `~/esphome-env/esphome-2026.11.2` (upstream `26.11.0` raised `min_version`
+to 2026.9.0).
 
-- `components/micro_wake_word/streaming_model.cpp` — **still needed as of 2026.11.2.**
-  Reset `interpreter_`, the tensor arena and the variable allocator on a failed
-  `AllocateTensors()`/validation in `load_model_()`, so a retry is a clean attempt rather
-  than silently marking a half-built interpreter as loaded (esphome/esphome#17750, closed
-  upstream but this path is unfixed). Stock file saved alongside as `.orig`.
-- `components/mdns/__init__.py` — *no longer needed.* Under 2026.6.x this was patched from
-  `ref="1.11.0"` to `"1.11.3"` to pick up the 1.11.1 fix for an out-of-bounds read parsing
-  mDNS A-records. 2026.11.2 ships `1.15.0`. Note ESPHome hardcodes this version, which
-  `esphome clean` does not show.
+- **micro_wake_word failed-load fix — in the repo.** `esphome/components/micro_wake_word/`
+  is vendored from esphome@`92723c9`, the commit upstream `26.11.0` pins for wake word audio
+  (esphome/esphome#21885). It is loaded as a local `external_components` source, so the
+  patch travels with the repo. The fix resets `interpreter_`, the tensor arena and the
+  variable allocator on a failed `AllocateTensors()`/validation in `load_model_()`, so a
+  retry is a clean attempt rather than silently marking a half-built interpreter as loaded
+  (esphome/esphome#17750, closed upstream but this path is still unfixed). The vendoring
+  commit is verbatim; the fix is the commit after it. When upstream drops the pinned
+  `external_components` entry, re-check whether the override is still needed.
+  (The same patch is also applied in the 2026.11.2 venv's `site-packages`, with the
+  original saved as `.orig`, but the vendored copy takes precedence, so the venv
+  copy has no effect.)
+- **mDNS pin — no longer needed.** Under 2026.6.x, ESPHome's hardcoded
+  `components/mdns/__init__.py` pin was patched in `site-packages` from `1.11.0` to `1.11.3`
+  for an out-of-bounds read in A-record parsing. 2026.11.2 ships `1.15.0`. `esphome clean`
+  does not show this pin, so check it again on future ESPHome versions.

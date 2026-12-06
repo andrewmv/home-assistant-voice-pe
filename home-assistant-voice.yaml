@@ -1759,8 +1759,15 @@ external_components:
       ref: 92723c905c72b39a60a56bfc3f110284f0a72e6c
     components:
       - api
-      - micro_wake_word
       - voice_assistant
+  # micro_wake_word from the same esphome commit, vendored with a local fix for
+  # esphome/esphome#17750 (failed model load left a half-built interpreter marked loaded).
+  # When an ESPHome release includes #21885, re-check whether this override is still needed.
+  - source:
+      type: local
+      path: esphome/components
+    components:
+      - micro_wake_word
 
 audio_dac:
   - platform: aic3204

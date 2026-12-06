@@ -96,6 +96,22 @@ bool StreamingModel::load_model_() {
 #endif
 
   if (this->interpreter_ == nullptr) {
+    // FIX (esphome/esphome#17750): a failed AllocateTensors()/validation below used to return
+    // false while leaving this->interpreter_ non-null. The next load_model_() call would then
+    // see interpreter_ != nullptr, skip reconstruction and validation entirely, and fall through
+    // to mark the model loaded despite its interpreter never having valid tensors. Tear everything
+    // down on failure so a retry is an honest, clean attempt.
+    auto reset_failed_load = [this]() {
+      this->interpreter_.reset();
+      RAMAllocator<uint8_t> local_arena_allocator;
+      if (this->tensor_arena_ != nullptr) {
+        local_arena_allocator.deallocate(this->tensor_arena_, this->tensor_arena_size_);
+        this->tensor_arena_ = nullptr;
+      }
+      this->ma_ = tflite::MicroAllocator::Create(this->var_arena_, STREAMING_MODEL_VARIABLE_ARENA_SIZE);
+      this->mrv_ = tflite::MicroResourceVariables::Create(this->ma_, 20);
+    };
+
     const uint8_t *model_data = this->model_start_;
 #ifdef USE_MICRO_WAKE_WORD_INTERNAL_RAM
     if (this->model_copy_ != nullptr)
@@ -106,6 +122,7 @@ bool StreamingModel::load_model_() {
                                               this->tensor_arena_, this->tensor_arena_size_, this->mrv_);
     if (this->interpreter_->AllocateTensors() != kTfLiteOk) {
       ESP_LOGE(TAG, "Failed to allocate tensors for the streaming model");
+      reset_failed_load();
       return false;
     }
 
@@ -115,11 +132,13 @@ bool StreamingModel::load_model_() {
     if ((input->dims->size != 3) || (input->dims->data[0] != 1) ||
         (input->dims->data[2] != PREPROCESSOR_FEATURE_SIZE)) {
       ESP_LOGE(TAG, "Streaming model tensor input dimensions has improper dimensions.");
+      reset_failed_load();
       return false;
     }
 
     if (input->type != kTfLiteInt8) {
       ESP_LOGE(TAG, "Streaming model tensor input is not int8.");
+      reset_failed_load();
       return false;
     }
 
@@ -127,11 +146,13 @@ bool StreamingModel::load_model_() {
     TfLiteTensor *output = this->interpreter_->output(0);
     if ((output->dims->size != 2) || (output->dims->data[0] != 1) || (output->dims->data[1] != 1)) {
       ESP_LOGE(TAG, "Streaming model tensor output dimension is not 1x1.");
+      reset_failed_load();
       return false;
     }
 
     if (output->type != kTfLiteUInt8) {
       ESP_LOGE(TAG, "Streaming model tensor output is not uint8.");
+      reset_failed_load();
       return false;
     }
   }
